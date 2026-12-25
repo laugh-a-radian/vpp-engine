@@ -1,0 +1,98 @@
+{
+  "schema_version": "0.2.0",
+  "region": "重庆市",
+  "rule_name": "重庆市电力需求响应及应急响应实施方案（2026市场化口径·征求意见稿）",
+  "settlement_mode": "market_clearing",
+  "status": "2026-04-28征求意见稿，须以正式发布稿核验",
+  "verified_level": "已核实（2026-04-28征求意见稿原文）",
+  "sampling": {
+    "interval_minutes": 15,
+    "points_per_hour": 4
+  },
+  "baseline": {
+    "workday_lookback_days": 3,
+    "nonworkday_lookback_days": 2,
+    "exclude_abnormal_days": true,
+    "aggregation": "按同一采集时刻点取基线日样本均值",
+    "unit": "kW",
+    "note": "2026征求意见稿基线细则须以附件正式条款核验；此处沿用已公开的3/2口径并参数化"
+  },
+  "validity": {
+    "require_avg_lt_baseline_avg": true,
+    "require_max_le_baseline_max": true,
+    "point_response_rate_min": 0.8,
+    "avg_response_rate_min": 0.8,
+    "effective_load_rule": {
+      "low_rate": 0.8,
+      "high_rate": 1.2,
+      "in_range": "取平均下调调节负荷",
+      "above_high": "按120%封顶",
+      "cap_mode": "ratio_cap"
+    },
+    "noncompliance_threshold": 0.8,
+    "noncompliance_note": "年度有效响应小时数占年度中标小时数不足80%的考核费用",
+    "annual_valid_hour_ratio_min": 0.8
+  },
+  "clearing": {
+    "method": "集中竞价，边际出清",
+    "sort_priority": [
+      "价格优先(升序)",
+      "时间优先(升序)",
+      "申报容量优先(降序)"
+    ],
+    "min_increment_kw": 10,
+    "min_response_hours": 1
+  },
+  "settlement": {
+    "price_unit": "元/千瓦时",
+    "formula": "Σ各小时(出清价 × 有效响应容量 × 1小时)",
+    "price_caps": {
+      "削峰": {
+        "日前": {
+          "0-50万千瓦": 3.0,
+          "50-100万千瓦": 3.6,
+          "100万千瓦以上": 3.9
+        },
+        "日内": 4.8
+      },
+      "填谷": {
+        "日前": 0.2,
+        "日内": 0.32
+      }
+    },
+    "vpp_monthly_incentive_yuan_per_kw": 5.0,
+    "vpp_monthly_incentive_formula": "Σ月度小时有效响应容量 / Σ月度中标小时数 × 5元/千瓦",
+    "emergency_response": {
+      "capacity_subsidy_yuan_per_kw": 15.0,
+      "energy_subsidy_yuan_per_kwh": 4.0,
+      "note": "应急响应：容量备用补贴+调节激励补贴，快速调节系数1/实时1.5"
+    }
+  },
+  "emergency_response": {
+    "capacity_subsidy_yuan_per_kw": 15.0,
+    "energy_subsidy_yuan_per_kwh": 4.0,
+    "variety_coefficient": {
+      "fast": 1.0,
+      "realtime": 1.5
+    },
+    "mode_coefficient": {
+      "autonomous": 1.0,
+      "direct_control": 2.0
+    },
+    "qualified_cap_ratio": 1.5,
+    "qualified_over_ratio_coefficient": 0.5,
+    "source": "R4 2026征求意见稿 + R7 提案答复"
+  },
+  "peak_shaving_shift": {
+    "month": {
+      "subsidy_yuan_per_kwh": 0.15
+    },
+    "week": {
+      "subsidy_yuan_per_kwh": 0.2
+    },
+    "min_ratio": 0.3,
+    "full_ratio": 1.3,
+    "over_ratio_coefficient": 0.8,
+    "source": "R3 2025表3"
+  }
+}

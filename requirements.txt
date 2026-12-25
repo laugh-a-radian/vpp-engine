@@ -1,0 +1,5 @@
+# 核心引擎与测试：零第三方依赖，仅用 Python 3.9+ 标准库即可运行
+# 可选：FastAPI 接口契约（仅运行 api.py 时需要）
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.0

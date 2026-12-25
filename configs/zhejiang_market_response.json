@@ -1,0 +1,60 @@
+{
+  "schema_version": "0.2.0",
+  "region": "浙江省",
+  "rule_name": "浙江省电力领域新型主体市场化响应实施细则（试行）及2025迎峰度夏方案",
+  "settlement_mode": "market_clearing",
+  "status": "已核实（国网浙江/省政府公开口径），评级系数与分时段以正式细则为准",
+  "verified_level": "已核实（市场化响应与两部制补贴公开报道）",
+
+  "sampling": {
+    "interval_minutes": 15,
+    "points_per_hour": 4
+  },
+
+  "baseline": {
+    "workday_lookback_days": 3,
+    "nonworkday_lookback_days": 2,
+    "exclude_abnormal_days": true,
+    "aggregation": "聚合用户基线合计",
+    "unit": "kW",
+    "note": "浙江省级统一基线细则须以省能源局正式方案核验；此处参数化占位"
+  },
+
+  "validity": {
+    "require_avg_lt_baseline_avg": true,
+    "require_max_le_baseline_max": true,
+    "avg_response_rate_min": 0.80,
+    "effective_load_rule": {
+      "cap_mode": "ratio_cap",
+      "low_rate": 0.80,
+      "high_rate": 1.20
+    },
+    "noncompliance_threshold": 0.80
+  },
+
+  "clearing": {
+    "method": "边际出清（价格从低到高取足，最高价为出清价）",
+    "sort_priority": ["价格优先(升序)", "时间优先(升序)", "申报容量优先(降序)"],
+    "trading_period_minutes": 30,
+    "price_cap_yuan_per_kwh_by_scale": {
+      "0-100万千瓦": 0.8,
+      "100-200万千瓦": 1.0,
+      "200万千瓦以上": 1.2
+    },
+    "note": "原始限价单位元/兆瓦(800/1000/1200)，折合元/kWh为0.8/1.0/1.2"
+  },
+
+  "settlement": {
+    "price_unit": "元/千瓦时",
+    "formula_market": "出清价 × 有效响应电量(kWh)，按评级系数折算",
+    "grade_coefficient": {"A+": 1.3, "A": 1.2, "B": 1.0, "C": 0.9, "D": 0.8},
+    "grade_note": "浙江省A+至D五级评定，按月核发更新；评级系数以正式细则为准",
+    "agreed_type": {
+      "capacity_subsidy_yuan_per_kw_month": 1.0,
+      "energy_subsidy_yuan_per_kwh": {"早峰": 2.0, "腰峰": 2.0, "晚峰": 3.0},
+      "max_grade_multiplier": 1.3,
+      "note": "日前削峰约定型=容量补贴+电量补贴，电量按 rating 系数最高 A+ 达 3.9元/度"
+    },
+    "market_example": "2025-07-08首场：有效响应34.8万度、总收益26.77万元、均价约0.77元/度"
+  }
+}

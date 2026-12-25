@@ -1,0 +1,64 @@
+{
+  "schema_version": "0.2.0",
+  "region": "江苏省",
+  "rule_name": "江苏省电力需求响应实施细则（修订征求意见稿）",
+  "settlement_mode": "energy_subsidy",
+  "status": "修订征求意见稿，须以正式发布稿核验",
+  "verified_level": "已核实（修订征求意见稿原文）",
+  "sampling": {
+    "interval_minutes": 15,
+    "points_per_hour": 4
+  },
+  "baseline": {
+    "workday_lookback_days": 5,
+    "saturday_lookback_days": 3,
+    "sunday_lookback_days": 3,
+    "exclude_abnormal_days": true,
+    "fast_baseline_hours_before": 2,
+    "aggregation": "聚合全体用户基线合计",
+    "unit": "kW"
+  },
+  "validity": {
+    "require_avg_lt_baseline_avg": true,
+    "require_max_le_baseline_max": true,
+    "response_ratio_min": 0.8,
+    "response_ratio_max": 1.2,
+    "over_120_cap": true,
+    "valid_hour_ratio_annual_min": 0.8,
+    "effective_load_rule": {
+      "cap_mode": "ratio_cap",
+      "low_rate": 0.8,
+      "high_rate": 1.2
+    }
+  },
+  "clearing": {
+    "method": "市场化竞价+合理补贴，边际出清",
+    "sort_priority": [
+      "价格优先(升序)",
+      "时间优先(升序)",
+      "容量优先(降序)"
+    ],
+    "min_aggregation_kw": 10000,
+    "min_duration_hours": 2
+  },
+  "settlement": {
+    "formula": "可中断负荷度电单价 × 响应负荷 × 响应时长",
+    "peak_shaving_cap_yuan_per_kwh": {
+      "日前": 2.4,
+      "日内": 3.0,
+      "快上快下": 3.6,
+      "1-2小时": 4.2,
+      "0.5-1小时": 4.8
+    },
+    "long_duration_cap_yuan_per_kw": 15.0,
+    "valley_filling_yuan_per_kwh": 0.6,
+    "speed_coefficient": {
+      "日前": 0.8,
+      ">4小时": 1.0,
+      "2-4小时": 1.2,
+      "1-2小时": 1.4,
+      "<=0.5小时": 0.8
+    },
+    "realtime_capacity_subsidy_yuan_per_kw": 10.0
+  }
+}

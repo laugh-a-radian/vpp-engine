@@ -1,0 +1,5 @@
+[
+  {"bid_id": "A", "price": 20.0, "capacity_kw": 60.0, "submit_time": "2026-08-05 09:00", "bid_type": "load"},
+  {"bid_id": "B", "price": 25.0, "capacity_kw": 50.0, "submit_time": "2026-08-05 09:05", "bid_type": "load"},
+  {"bid_id": "C", "price": 30.0, "capacity_kw": 40.0, "submit_time": "2026-08-05 09:10", "bid_type": "load"}
+]

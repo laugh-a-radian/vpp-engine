@@ -1,0 +1,104 @@
+{
+  "schema_version": "0.2.0",
+  "region": "广州市",
+  "rule_name": "广州市电力需求响应实施细则（征求意见稿）",
+  "settlement_mode": "energy_subsidy",
+  "status": "征求意见稿，须以正式发布稿核验",
+  "verified_level": "已核实（征求意见稿原文）",
+  "sampling": {
+    "interval_minutes": 15,
+    "points_per_hour": 4
+  },
+  "baseline": {
+    "workday_lookback_days": 5,
+    "nonworkday_lookback_days": 3,
+    "exclude_abnormal_days": true,
+    "holiday_baseline": "上一年同一节假日对应时段均值",
+    "realtime_baseline_points": 3,
+    "intra_day_adjust_range": [
+      0.8,
+      1.2
+    ],
+    "aggregation": "聚合商基线为其代理用户基线之和",
+    "unit": "kW"
+  },
+  "validity": {
+    "require_avg_lt_baseline_avg": true,
+    "require_max_le_baseline_max": true,
+    "require_min_gt_baseline_min_for_valley_filling": true,
+    "response_ratio_min": 0.8,
+    "response_ratio_max": 1.2,
+    "over_120_cap": true,
+    "score_table": {
+      "<50%": 0,
+      "[50%,75%)": 0.5,
+      "[75%,90%)": 0.8,
+      "[90%,120%)": 1.0,
+      ">120%": 0.8
+    },
+    "noncompliance_threshold": 0.5,
+    "noncompliance_months_to_suspend": 3,
+    "effective_load_rule": {
+      "cap_mode": "ratio_cap",
+      "low_rate": 0.8,
+      "high_rate": 1.2
+    }
+  },
+  "clearing": {
+    "method": "市场培育期固定价格补贴（最高限价），后续引入竞价",
+    "reserve_ratio": 1.5
+  },
+  "settlement": {
+    "formula": "有效响应电量 × 补贴标准 × 响应系数",
+    "subsidy_table_yuan_per_kwh": [
+      {
+        "type": "邀约削峰",
+        "notice": "提前1天",
+        "standard": [
+          0,
+          5
+        ],
+        "coef": 1.0
+      },
+      {
+        "type": "邀约削峰",
+        "notice": ">4小时",
+        "standard": [
+          0,
+          5
+        ],
+        "coef": 1.5
+      },
+      {
+        "type": "实时削峰",
+        "notice": "/",
+        "standard": 3,
+        "coef": 1.0
+      },
+      {
+        "type": "邀约填谷",
+        "notice": "提前1天",
+        "standard": [
+          0,
+          2
+        ],
+        "coef": 1.0
+      },
+      {
+        "type": "邀约填谷",
+        "notice": ">4小时",
+        "standard": [
+          0,
+          2
+        ],
+        "coef": 1.5
+      },
+      {
+        "type": "实时填谷",
+        "notice": "/",
+        "standard": 3,
+        "coef": 1.0
+      }
+    ]
+  }
+}

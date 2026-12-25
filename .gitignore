@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# 输出与临时
+*.log
+*.tmp
+dist/
+build/
+*.zip
+*.tar.gz
+
+# 报告与数据（生成物，不入库）
+report.json
+自检报告*.md
+data/*.out.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

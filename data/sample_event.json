@@ -1,0 +1,9 @@
+{
+  "event_id": "DR-20260805-001",
+  "operating_day": "2026-08-05",
+  "day_type": "workday",
+  "start_time": "14:00",
+  "end_time": "15:00",
+  "committed_kw": 40,
+  "duration_coefficient": 1.0
+}

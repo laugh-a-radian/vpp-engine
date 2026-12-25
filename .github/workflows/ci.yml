@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run golden tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test CLI
+        run: |
+          python -m vpp.cli check --load data/sample_load.csv --event data/sample_event.json --rules configs/chongqing_2025.json
+          python -m vpp.cli clear --bids data/sample_bids.json --demand 100 --rules configs/chongqing_2025.json
+          python -m vpp.cli adapt --load data/platform_load_cn.csv --preset load_system_cn --event data/sample_event.json --rules configs/chongqing_2025.json --settlement data/platform_settlement_sample.json
